@@ -32,6 +32,31 @@
         <p>This page highlights visitor-facing additions, improvements, and corrections. Earlier entries are summarized from the repository history; this is not a list of every commit.</p>
 
         <!-- Keep entries newest first; add visitor-facing changes here and update the shared footer date in assets/site.js. -->
+        <section id="2026-12-16" class="section-card reveal">
+          <h2><time datetime="2026-12-16">December 16, 2026</time></h2>
+          <h3>ARM compatibility for local Logic Apps development</h3>
+          <ul>
+            <li><strong>Added:</strong> warnings in <a href="labs/lab06-inline-dotnet-code-vscode.html#prerequisites">Lab 06: Inline .NET Code</a>, the <a href="labs/index.html#choose">lab index</a>, and the <a href="index.html#labs">main workshop index's Labs section</a> that Azure Functions Core Tools required for local Logic Apps development are unavailable on ARM-based computers, preventing local runs with the VS Code Logic Apps extension. Microsoft is working on ARM support, which is expected soon.</li>
+          </ul>
+        </section>
+
+        <section id="2026-12-15" class="section-card reveal">
+          <h2><time datetime="2026-12-15">December 15, 2026</time></h2>
+          <h3>Lab 01 request schema validation</h3>
+          <ul>
+            <li><strong>Added:</strong> a step and screenshot in <a href="labs/lab01-http-product-api-portal.html#build">Lab 01: HTTP Product API</a> to enable the HTTP trigger's Schema validation setting, so schema mismatches return HTTP 400 instead of reaching workflow expressions that can fail with HTTP 500.</li>
+            <li><strong>Clarified:</strong> trigger schema validation rejects malformed payloads before workflow actions run, while the separate Condition action handles business rules such as requiring a positive price.</li>
+          </ul>
+          <h3>Lab 05 product lookup setup and PowerShell tests</h3>
+          <ul>
+            <li><strong>Improved:</strong> the Product lookup URI in <a href="labs/lab05-logic-app-testing-portal.html#build">Lab 05: Logic App Testing</a> now appears in a code block with a Copy button.</li>
+            <li><strong>Added:</strong> a step and screenshot after the HTTP action setup to set Product lookup's Retry policy to None before testing.</li>
+            <li><strong>Changed:</strong> the success and failure tests now use self-contained PowerShell requests to the workflow's HTTP URL, checking HTTP 200 and HTTP 503. The steps explain saving or publishing mock changes and checking the corresponding run history.</li>
+            <li><strong>Clarified:</strong> both PowerShell tests assign the copied HTTP URL directly inside single quotes rather than using <code>Read-Host</code>, whose argument is only prompt text. Each complete block stops on unexpected request errors instead of continuing to display a misleading HTTP 0.</li>
+            <li><strong>Improved:</strong> the successful PowerShell test pretty-prints the response JSON and expands the JSON-encoded product value for display, without changing the workflow's response contract.</li>
+          </ul>
+        </section>
+
         <section id="2026-11-16" class="section-card reveal">
           <h2><time datetime="2026-11-16">November 16, 2026</time></h2>
           <h3>Codeful Workflows</h3>

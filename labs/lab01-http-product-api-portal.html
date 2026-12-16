@@ -40,9 +40,16 @@
         <img src="../images/custom/labs/lab01/lab01-step1-when-an-http-request-received-screenshot.png" alt="HTTP request trigger parameters with method POST and a JSON schema requiring sku, name, and price." width="592" height="1031" loading="lazy" />
         <figcaption>Configure the HTTP trigger with POST and the request schema above. Use your own callback URL when testing.</figcaption>
       </figure></details></li>
+        <li>In the HTTP trigger, open <strong>Settings</strong>, expand <strong>Data handling</strong>, and turn <strong>Schema validation</strong> <strong>On</strong>.
+      <div class="callout"><strong>Why this matters:</strong> schema validation makes the trigger reject requests that do not match the request schema with <strong>400 Bad Request</strong>, before workflow actions run. Without it, a schema mismatch (such as a nonnumeric <code>price</code>) can reach the Condition action's <code>float(...)</code> expression and cause a runtime failure, returning <strong>500 Internal Server Error</strong> instead of 400.</div>
+      <details class="screenshot-toggle"><summary>View screenshot</summary>
+      <figure class="media-panel">
+        <img src="../images/custom/labs/lab01/lab01-step1.1-http-request-received-schema-validation-screenshot.png" alt="HTTP request trigger Settings tab with Data handling expanded and Schema validation turned On." width="1040" height="851" loading="lazy" />
+        <figcaption>Enable Schema validation in the HTTP trigger settings so schema mismatches return HTTP 400 before the Condition action runs.</figcaption>
+      </figure></details></li>
         <li>Below the trigger, select <strong>+</strong> &gt; <strong>Add an action</strong>, search for <strong>Condition</strong>, and add the <strong>Control</strong> Condition action. In its left <strong>Choose a value</strong> field, open <strong>Expression</strong> and enter this validation expression. Set the operator to <strong>is equal to</strong> and the right value to the Boolean <strong>true</strong>.
       <p class="step-label">Condition expression</p><pre class="code">and(not(empty(triggerBody()?['sku'])), not(empty(triggerBody()?['name'])), greater(float(triggerBody()?['price']), 0))</pre>
-      <div class="callout"><strong>Do not use Trigger conditions:</strong> the <strong>Trigger conditions</strong> option in the trigger's <strong>Settings</strong> controls whether the workflow starts at all. This lab needs a separate Condition action so invalid requests still start the workflow and receive the HTTP 400 response.</div>
+      <div class="callout"><strong>Do not use Trigger conditions:</strong> the <strong>Trigger conditions</strong> option in the trigger's <strong>Settings</strong> controls whether the workflow starts at all. This lab needs a separate Condition action so requests that match the schema but fail business validation (such as a nonpositive price) still start the workflow and receive the custom HTTP 400 response.</div>
       <details class="screenshot-toggle"><summary>View screenshot</summary>
       <figure class="media-panel">
         <img src="../images/custom/labs/lab01/lab01-step2-condition-screenshot.png" alt="Condition parameters comparing the and validation expression to the Boolean true using the equals operator." width="594" height="365" loading="lazy" />
