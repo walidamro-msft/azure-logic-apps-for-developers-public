@@ -113,10 +113,10 @@
           <div class="diagram-wrap">
             <pre class="mermaid">
 flowchart LR
-  CONN["<img src='../images/azure/10042-icon-service-API-Management-Services.svg' width='12' style='vertical-align:middle;margin-right:3px;'/> API and Connector Connections"]:::conn
-  STG["<img src='../images/azure/10086-icon-service-Storage-Accounts.svg' width='12' style='vertical-align:middle;margin-right:3px;'/> Azure Storage (Standard)"]:::storage
+  CONN["<img alt='' src='../images/azure/10042-icon-service-API-Management-Services.svg' width='12' style='vertical-align:middle;margin-right:3px;'/> API and Connector Connections"]:::conn
+  STG["<img alt='' src='../images/azure/10086-icon-service-Storage-Accounts.svg' width='12' style='vertical-align:middle;margin-right:3px;'/> Azure Storage (Standard)"]:::storage
 
-  subgraph APP["<img src='../images/azure/02631-icon-service-Logic-Apps.svg' width='12' style='vertical-align:middle;margin-right:3px;'/> Logic App Resource"]
+  subgraph APP["<img alt='' src='../images/azure/02631-icon-service-Logic-Apps.svg' width='12' style='vertical-align:middle;margin-right:3px;'/> Logic App Resource"]
     direction TB
     W1["Workflow A\nTrigger -> Actions"]:::wf
     W2["Workflow B\nTrigger -> Actions"]:::wf
@@ -165,16 +165,16 @@ flowchart LR
 flowchart TB
   subgraph CONS["Consumption (Multitenant)"]
     direction LR
-    CAPP1["<span class='icon-node'><img src='../images/azure/02631-icon-service-Logic-Apps.svg'/>Logic App 1<small>(1 workflow)</small></span>"]:::app
-    CAPP2["<span class='icon-node'><img src='../images/azure/02631-icon-service-Logic-Apps.svg'/>Logic App 2<small>(1 workflow)</small></span>"]:::app
-    CAPP3["<span class='icon-node'><img src='../images/azure/02631-icon-service-Logic-Apps.svg'/>Logic App n<small>(1 workflow)</small></span>"]:::app
+    CAPP1["<span class='icon-node'><img alt='' src='../images/azure/02631-icon-service-Logic-Apps.svg'/>Logic App 1<small>(1 workflow)</small></span>"]:::app
+    CAPP2["<span class='icon-node'><img alt='' src='../images/azure/02631-icon-service-Logic-Apps.svg'/>Logic App 2<small>(1 workflow)</small></span>"]:::app
+    CAPP3["<span class='icon-node'><img alt='' src='../images/azure/02631-icon-service-Logic-Apps.svg'/>Logic App n<small>(1 workflow)</small></span>"]:::app
   end
 
   subgraph STD["Standard (Single-tenant)"]
     direction TB
-    subgraph HOST["<span class='icon-node'><img src='../images/azure/10035-icon-service-App-Services.svg'/>Logic App Standard Host</span>"]
+    subgraph HOST["<span class='icon-node'><img alt='' src='../images/azure/10035-icon-service-App-Services.svg'/>Logic App Standard Host</span>"]
       direction TB
-      SAPP["<span class='icon-node'><img src='../images/azure/02631-icon-service-Logic-Apps.svg'/>Logic App Resource</span>"]:::app
+      SAPP["<span class='icon-node'><img alt='' src='../images/azure/02631-icon-service-Logic-Apps.svg'/>Logic App Resource</span>"]:::app
       SW1["Workflow A"]:::wf
       SW2["Workflow B"]:::wf
       SWN["Workflow n"]:::wf
